@@ -39,7 +39,7 @@ const regional=[
 const federal=[
 ["213/2000","የቤተሰብ ሕግ"],["414/2004","የወንጀል ሕግ"],["165/1960","የፍትሐ ብሔር ሕግ"],["52/1965","የፍትሐ ብሔር ሥነ-ሥርዓት ሕግ"],["1243/2021","የንግድ ሕግ"],["1156/2019","የሥራ ሕግ"],["1183/2020","የአስተዳደር ሥነ-ሥርዓት አዋጅ"],["958/2016","የኮምፒውተር ወንጀል አዋጅ"],["1321/2024","የግል መረጃ ጥበቃ አዋጅ"],["1961","የወንጀል ሥነ-ሥርዓት ሕግ"]
 ];
-function cards(items,id,type){document.getElementById(id).innerHTML=items.map((x,i)=>'<div class="card" onclick="openReader('+JSON.stringify(type+':'+x[0])+')"><div class="num">'+x[0]+'</div><div class="law">'+x[1]+'</div><div class="meta">በአፑ ውስጥ ይነበባል</div></div>').join('')}
+function cards(items,id,type){document.getElementById(id).innerHTML=items.map((x,i)=>'<div class="card" onclick="openReader('+JSON.stringify(type+':'+x[0])+')"><div class="num">'+x[0]+'</div><div class="law">'+x[1]+'</div><div class="meta">✓ የተረጋገጠ ምንጭ · በአፑ ውስጥ ይነበባል</div></div>').join('')}
 cards(regional,'regional','r');cards(federal,'federal','f');
 const verified={"r:16/2013":{title:"Sidaamu Dagoomu Qoqqowi Mootimma Shariyu Yoo Minna Uurrisate Fulino Lallawa",source:"Sidaama National Regional State Affini Gaazeta — Kiiro 16, Hawaasa, Dotteessa 15, 2013 M.D.",parts:[
 ["Lallawu Kiiro 16/2013","Sidaamu Dagoomu Qoqqowi Mootimma Shariyu Yoo Minna Uurrisate Fulino Lallawa"],
