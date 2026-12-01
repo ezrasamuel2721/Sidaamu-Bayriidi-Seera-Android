@@ -39,9 +39,10 @@ const regional=[
 const federal=[
 ["213/2000","የቤተሰብ ሕግ"],["414/2004","የወንጀል ሕግ"],["165/1960","የፍትሐ ብሔር ሕግ"],["52/1965","የፍትሐ ብሔር ሥነ-ሥርዓት ሕግ"],["1243/2021","የንግድ ሕግ"],["1156/2019","የሥራ ሕግ"],["1183/2020","የአስተዳደር ሥነ-ሥርዓት አዋጅ"],["958/2016","የኮምፒውተር ወንጀል አዋጅ"],["1321/2024","የግል መረጃ ጥበቃ አዋጅ"],["1961","የወንጀል ሥነ-ሥርዓት ሕግ"]
 ];
+const verified={};
 function cards(items,id,type){document.getElementById(id).innerHTML=items.map((x,i)=>{const key=type+":"+x[0],loaded=!!verified[key];return '<div class="card" onclick="openReader('+JSON.stringify(key)+')"><div class="num">'+x[0]+'</div><div class="law">'+x[1]+'</div><div class="meta '+(loaded?"statusLoaded":"statusMissing")+'">'+(loaded?"✓ ሙሉ ጽሑፍ በአፑ ውስጥ አለ":"◷ ሙሉ ጽሑፉ ገና አልተጫነም")+(x[2]?'<br><a class="sourceLink" href="'+x[2]+'" target="_blank" onclick="event.stopPropagation()">የመንግሥት ምንጭ ክፈት ↗</a>':"")+"</div></div>"}) .join("")}
 cards(regional,'regional','r');cards(federal,'federal','f');
-const verified={"r:16/2013":{title:"Sidaamu Dagoomu Qoqqowi Mootimma Shariyu Yoo Minna Uurrisate Fulino Lallawa",source:"Sidaama National Regional State Affini Gaazeta — Kiiro 16, Hawaasa, Dotteessa 15, 2013 M.D.",parts:[
+Object.assign(verified,{"r:16/2013":{title:"Sidaamu Dagoomu Qoqqowi Mootimma Shariyu Yoo Minna Uurrisate Fulino Lallawa",source:"Sidaama National Regional State Affini Gaazeta — Kiiro 16, Hawaasa, Dotteessa 15, 2013 M.D.",parts:[
 ["Lallawu Kiiro 16/2013","Sidaamu Dagoomu Qoqqowi Mootimma Shariyu Yoo Minna Uurrisate Fulino Lallawa"],
 ["Harancho Umo","Konne lallawa “Sidaamu Dagoomu Qoqqowi Mootimma Shariyu Yoo Minna Uurrisate Fulino Lallawa Kiiro 16/2013” yine xawisate dandiinanni."],
 ["2. Tiro","Qaalu horo wole tiro uytannota ikka hoogguro konni lallawi giddo: “Qoqqowo” yaa Sidaamu Dagoomu Qoqqowooti. “Qaadi” yaa Shariyu Yoo Minnara aye deerrira mootoonsineenna loosanno yooaanchooti. “Qara Qaadi” yaa Qoqqowu Xaphoomu Shariyu Yoo Mini albiidi woy gambisaancho Qaaditi."],
