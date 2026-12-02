@@ -1,4 +1,4 @@
-name: Build Android AAB
+# Production verification workflow — build only after source is bundled offline.\nname: Build Android AAB
 
 on:
   workflow_dispatch:
