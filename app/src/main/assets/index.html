@@ -10,7 +10,7 @@
 header{background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;padding:26px 18px 22px;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #0002}
 .brand{font-size:13px;letter-spacing:2px;font-weight:800;opacity:.86}.title{font-size:28px;font-weight:800;margin:7px 0}.sub{font-size:14px;line-height:1.65;opacity:.9}
 main{max-width:760px;margin:auto;padding:18px}.section{font-size:16px;font-weight:800;margin:18px 2px 10px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 2px 9px #10251a0b;cursor:pointer}.card:active{transform:scale(.995)}.num{font-size:12px;color:var(--green);font-weight:800}.law{font-size:16px;font-weight:750;line-height:1.5;margin-top:5px}.meta{font-size:12px;color:var(--muted);margin-top:7px}.reader{display:none;position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto}.readerHead{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;z-index:2}.back{border:0;background:#edf4f0;color:var(--green2);padding:9px 13px;border-radius:11px;font-weight:800}.paper{max-width:760px;margin:auto;padding:24px 20px 60px}.paper h1{font-size:22px;line-height:1.45}.paper .source{font-size:12px;color:var(--muted);border-left:3px solid var(--green);padding:8px 10px;margin:14px 0 22px}.article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}.article h2{font-size:16px;color:var(--green2);margin:0 0 8px}.article p{font-size:16px;line-height:1.9;margin:0;white-space:pre-wrap}.unavailable{padding:18px;background:#fff8e6;border:1px solid #ead9a7;border-radius:14px;line-height:1.7}
- .notice{background:#eaf5ef;border:1px solid #cfe4d8;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.7;color:#174b34;margin:10px 0 16px} .sourceLink{display:inline-block;margin-top:10px;color:var(--green2);font-size:12px;font-weight:800;text-decoration:none} .statusLoaded{color:#176b45!important} .statusMissing{color:#8a5a00!important} </style>
+ .notice{background:#eaf5ef;border:1px solid #cfe4d8;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.7;color:#174b34;margin:10px 0 16px} .statusLoaded{color:#176b45!important} .statusMissing{color:#8a5a00!important} </style>
 </head>
 <body>
 <header><div class="brand">SIDAAMU SEERRA</div><div class="title">Sidaamu Seerra</div><div class="sub">የሲዳማ ክልልና ተፈጻሚ የፌዴራል ሕጎች ማዕከል። ሕጉን ሲጫኑ ሰነዱ በዚህ ገጽ ውስጥ በአፑ ራሱ አቀራረብ ይነበባል።</div></header>
@@ -23,18 +23,18 @@ main{max-width:760px;margin:auto;padding:18px}.section{font-size:16px;font-weigh
 <div id="reader" class="reader"><div class="readerHead"><button class="back" onclick="closeReader()">← ተመለስ</button></div><article id="paper" class="paper"></article></div>
 <script>
 const regional=[
-["2/2012","Sidaamu Dagoomu Qoqqowi Mootimma Affini Gaazeexa Xintate Fulino Lallawa","https://www.scribd.com/document/756979915/Sidaamu-Dagoomu-Qoqqowi-Mootimma-Affini-Gaazeexa-Xintate-Fulino-Lallawa-Kiiro-22012-0"],
-["4/2012","Sidaamu Dagoomu Qoqqowi Mootimma Yoote Minna Uurrisate Fulino Lallawa","https://www.scribd.com/document/699476674/4-Sidaama-courts-pro-no-4"],
+["2/2012","Sidaamu Dagoomu Qoqqowi Mootimma Affini Gaazeexa Xintate Fulino Lallawa"],
+["4/2012","Sidaamu Dagoomu Qoqqowi Mootimma Yoote Minna Uurrisate Fulino Lallawa"],
 ["7/2012","Sidaamu Dagoomu Qoqqowi Mootimma Poolisete Komishiine Biilloonyenna Loosu Qeecha Murate Fulino Lallawa"],
-["15/2013","Sidaamu Dagoomu Qoqqowu Mootimma Fayyimmate Owaante Uynanni Garanna Gashshootu Lallawa","https://www.scribd.com/document/699476675/15-Fayyimmate-Owaante-Lallawa-Kiiro-15-2013"],
-["16/2013","Sidaamu Dagoomu Qoqqowi Mootimma Shariyu Yoo Minna Uurrisate Fulino Lallawa","https://www.sidamacouncil.gov.et/srscouncil/sites/default/files/download/Basic%20pages/Sidaamu%20Dagoomu%20Qoqqowi%20Mootimma%20Shariyu%20Yoo%20Minna%20Uurrisate%20Fulino%20Lallawa_0.pdf"],
-["19/2014","Sidaamu Dagoomu Qoqqowi Mootimma Amanyootunna Tsere-Mussinnu Komishiine Wirro Uurrisate, Biilloonyenna Loosu Qeecha Murate Fulino Lallawa","https://www.scribd.com/document/818032055/Ethics-Anti-Corruption-Com-Pro-No-19-2014"],
-["21/2014","Sidaamu Dagoomu Mootimma Mootimmate Loosaasine Lallawa","https://www.scribd.com/document/756980103/Sidaama-public-servants-pro-no-21-2014-2-3"],
-["24/2014","Sivilete Dagoomi Uurrinshubba Maareekkonna Gashshooti Lallawa","https://cof.org/sites/default/files/2025-08/Sidama-Region-CSO-Proclamation.pdf"],
+["15/2013","Sidaamu Dagoomu Qoqqowu Mootimma Fayyimmate Owaante Uynanni Garanna Gashshootu Lallawa"],
+["16/2013","Sidaamu Dagoomu Qoqqowi Mootimma Shariyu Yoo Minna Uurrisate Fulino Lallawa"],
+["19/2014","Sidaamu Dagoomu Qoqqowi Mootimma Amanyootunna Tsere-Mussinnu Komishiine Wirro Uurrisate, Biilloonyenna Loosu Qeecha Murate Fulino Lallawa"],
+["21/2014","Sidaamu Dagoomu Mootimma Mootimmate Loosaasine Lallawa"],
+["24/2014","Sivilete Dagoomi Uurrinshubba Maareekkonna Gashshooti Lallawa"],
 ["27/2015","Sidaamu Dagoomu Qoqqowi Mootimma Baadiyyete Baatto Gashshootinna Horoonsishshi Lallawa"],
-["29/2015","Sidaamu Dagoomu Qoqqowi Mootimma Seejjote Mini Lallawa","https://www.scribd.com/document/818031933/SDQM-Seejjote-Mini-Lallawa-Kiiro-29-2015"],
-["39/2016","Sidaamu Dagoomu Qoqqowi Mootimma Eote Giwiri Lallawa","https://www.scribd.com/document/818031044/Eote-Gwiri-Lallawa-Kiiro-39-2016"],
-["43/2016","Sidaamu Dagoomu Qoqqowi Mootimma Gashshootu Amanynyoote Worate Fulino Lallawa","https://www.scribd.com/document/825135930/Gashshootu-Amanyooti-Lallawa-Pirezidantichu-Boor-Minira"]
+["29/2015","Sidaamu Dagoomu Qoqqowi Mootimma Seejjote Mini Lallawa"],
+["39/2016","Sidaamu Dagoomu Qoqqowi Mootimma Eote Giwiri Lallawa"],
+["43/2016","Sidaamu Dagoomu Qoqqowi Mootimma Gashshootu Amanynyoote Worate Fulino Lallawa"]
 ];
 const federal=[
 ["213/2000","የቤተሰብ ሕግ"],["414/2004","የወንጀል ሕግ"],["165/1960","የፍትሐ ብሔር ሕግ"],["52/1965","የፍትሐ ብሔር ሥነ-ሥርዓት ሕግ"],["1243/2021","የንግድ ሕግ"],["1156/2019","የሥራ ሕግ"],["1183/2020","የአስተዳደር ሥነ-ሥርዓት አዋጅ"],["958/2016","የኮምፒውተር ወንጀል አዋጅ"],["1321/2024","የግል መረጃ ጥበቃ አዋጅ"],["1961","የወንጀል ሥነ-ሥርዓት ሕግ"]
