@@ -1,4 +1,3 @@
-# Sidaamu Bayriidi Seera Android
+# Sidaamu Seerra Android
 
-
-Android build pipeline updated and verified against GitHub Actions.
+Sidaamu Seerra — offline legal library build.
