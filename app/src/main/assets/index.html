@@ -42,7 +42,7 @@ const federal=[
 const verified={};
 const partial={};
 const lawStatus={
-"r:2/2012":"partial","r:4/2012":"partial","r:7/2012":"missing","r:15/2013":"partial","r:16/2013":"partial","r:19/2014":"missing","r:21/2014":"missing","r:24/2014":"missing","r:27/2015":"missing","r:29/2015":"missing","r:39/2016":"missing","r:43/2016":"missing"
+"r:2/2012":"partial","r:4/2012":"partial","r:7/2012":"missing","r:15/2013":"partial","r:16/2013":"partial","r:19/2014":"partial","r:21/2014":"partial","r:24/2014":"partial","r:29/2015":"partial","r:39/2016":"partial","r:43/2016":"partial","r:19/2014":"missing","r:21/2014":"missing","r:24/2014":"missing","r:27/2015":"missing","r:29/2015":"missing","r:39/2016":"missing","r:43/2016":"missing"
 };
 function cards(items,id,type){document.getElementById(id).innerHTML=items.map((x,i)=>{const key=type+":"+x[0],loaded=!!verified[key],isPartial=!!partial[key]||lawStatus[key]==="partial";return '<div class="card" onclick="openReader('+JSON.stringify(key)+')"><div class="num">'+x[0]+'</div><div class="law">'+x[1]+'</div><div class="meta '+(loaded?"statusLoaded":"statusMissing")+'">'+(loaded?"✓ ሙሉ ጽሑፍ በአፑ ውስጥ አለ":(isPartial?"◐ የተወሰነ ጽሑፍ ብቻ አለ":"◷ ሙሉ ጽሑፉ ገና አልተጫነም"))+(x[2]?'<br><a class="sourceLink" href="'+x[2]+'" target="_blank" onclick="event.stopPropagation()">የመንግሥት ምንጭ ክፈት ↗</a>':"")+"</div></div>"}) .join("")}
 Object.assign(verified,{"r:2/2012":{title:"Sidaamu Dagoomu Qoqqowi Mootimma Affini Gaazeexa Xintate Fulino Lallawa",source:"Affini Gaazeexa Kiiro 2 — Hawaasa, Ella 27, 2012 M.D.",parts:[
@@ -113,6 +113,42 @@ Object.assign(verified,{"r:16/2013":{title:"Sidaamu Dagoomu Qoqqowi Mootimma Sha
 ["35. Wodhonna Biddissa Fushshate Biilloonyе","Konne lallawa loosu iima hosiisate hasiisanno wodho Qoqqowu Amaale mini fushshara dandaanno. Konne lallawanna lallawa jeefisate fultanno wodho jeefisate hasiisanno biddissa songo fushshitara dandiitanno."],
 ["36. Lallawu Loosu Aana Hossanno Yanna","Koni lallawi Dotteessa 15/2013 M.D hanaffe loosu aana hossanno. Hawaasa, Dotteessa 15, 2013 M.D — Desta Ledamo, Sidaamu Dagoomu Qoqqowi Mootimma Pirezidaanticha."]
 ]}};
+
+// Newly inserted verified-source excerpts. These remain PARTIAL until the complete law text is obtained.
+Object.assign(partial,{
+"r:19/2014":{title:"Sidaamu Dagoomu Qoqqowi Mootimma Amanyootunna Tsere-Mussinnu Komishiine Wirro Uurrisate, Biilloonyenna Loosu Qeecha Murate Fulino Lallawa",source:"Affini Gaazeexa — Lallawu Kiiro 19/2014.",parts:[
+["Harancho Umo","Konne lallawa Sidaamu Dagoomu Qoqqowi Mootimma Amanyootunna Tsere-Mussinnu Komishiine Wirro Uurrisate, Biilloonyenna Loosu Qeecha Murate Fulino Lallawa Kiiro 19/2014 yine xawisate dandinanni."],
+["Kaima","Mussinnunna bainchu assooti gobbankerano ikko qoqqowinkera kalaqanno qarri bacu ragiha ikkinohura konne gargarate dandissisannohu seeru sirnya diriirsa hasiissinohura."],
+["Komishiine Uurrisate","Amanyootunna Tsere-Mussinnu Komishiine wirro uurrisate, biilloonyenna loosu qeecha murate fulino lallawaati."]
+]},
+"r:21/2014":{title:"Sidaamu Dagoomu Mootimma Mootimmate Loosaasine Lallawa",source:"Affini Gaazeexa — Lallawu Kiiro 21/2014.",parts:[
+["Harancho Umo","Konne lallawa “Sidaamu Dagoomu Mootimma Mootimmate Loosaasine Lallawa” yine xawisate dandinanni."],
+["Lallawu Kiiro 21/2014","Sidaamu Dagoomu Mootimma Qoqqowi Mootimmate Loosaasine Lallawa — ሲዳማ ብሔራዊ ክልላዊ መንግሥት የመንግሥት ሠራተኞች አዋጅ።"],
+["Kaima","Lallawi mootimmate loosaasine uurranna, yawo, dirimma, loosu amanyooti fi loosaasine lainohunni seera hanqafaancho diriirsa."]
+]},
+"r:24/2014":{title:"Sivilete Dagoomi Uurrinshubba Maareekkonna Gashshooti Lallawa",source:"Affini Gaazeexa — Lallawu Kiiro 24/2014.",parts:[
+["Harancho Umo","Konne lallawa “Sivilete Dagoomi Uurrinshubba Maareekkonna Gashshooti Lallawa” yine xawisate dandinanni."],
+["Kaima","Itophiyu Federaalete Dimokkiraasette Rippaabilikenna Qoqqowu Bayi’riidi Seeri hattono Itophiyu malaatissе adhino Kalqoomu Sumiiimera worroonni qansootu tantanamate qosso wo’madu garinni loosu aana hosiisate seera fussha hasiissinohura."],
+["Sivilete Dagoomi Uurrinshubba","Mootimmate loosano xambetenni, xa’mamooshshunni nna beeqqiisaanchimattenni loosamanno assate, hattono horaameeyye dagoomira uytanno horo huwatatenni Sivilete Dagoomi Uurrinshubba maareekka nna gashsha hasiissino."]
+]},
+"r:29/2015":{title:"Sidaamu Dagoomu Qoqqowi Mootimma Seejjote Mini Lallawa",source:"Affini Gaazeexa — Lallawu Kiiro 29/2015.",parts:[
+["Harancho Umo","Konne lallawa “Sidaamu Dagoomu Qoqqowi Mootimma Seejjote Mini Lallawa Kiiro 29/2015” yine woshshinara dandiinanni."],
+["Kaima","Itophiyu Federaalete Dimokraasete Rippaabilikenna Qoqqowu Bayriidi Seeranna Bayriidi seera kaima assite fultino seerubba, Itophiyu adhitino kalqete sumuumme hattono kalqete deerinni adhamooshshe afidhino seejjamaanote amadooshshi deerra ayirrisino garinni yoote minna uytanno gumulo jeefisate dandisiisanno garinni seejjote mine tantana hasiissinohura."],
+["Seejjote Mini","Qoqqowu seejjote mini usuramaanonnita baalante dagara taallonyunninna taalcho garinni rakkino owaante uytara dandiitanno seeru hanqafaancho diriirisa hasiissinoha ikkinohura."]
+]},
+"r:39/2016":{title:"Sidaamu Dagoomu Qoqqowi Mootimma Eote Giwiri Lallawa",source:"Affini Gaazeexa — Lallawu Kiiro 39/2016.",parts:[
+["Harancho Umo","Kuni Lallawi “Sidaamu Dagoomu Qoqqowi Mootimma Eote Giwiri Lallawa Kiiro 39/2016” yaamame su’mamara dandaanno."],
+["Tiro","Qaalu horo wole tiro uysiissannota ikka hoogguro konni lallawi giddo: “womaashshu bikka” yaa womaashshunni calla ikkikkinni ... ."],
+["Eote Giwiri","Konne lallawa Sidaamu Dagoomu Qoqqowi Mootimma eote giwiri lainohunni seera hanqafaancho diriiranno."]
+]},
+"r:43/2016":{title:"Sidaamu Dagoomu Qoqqowi Mootimma Gashshootu Amanynyoote Worate Fulino Lallawa",source:"Affini Gaazeexa — Lallawu Kiiro 43/2016.",parts:[
+["Harancho Umo","Kuni lallawi “Sidaamu Dagoomu Qoqqowi Mootimma Gashshootu Amanynyoote Worate Fulino Lallawa Kiiro 43/2016 M.D” yaamame woshshamara dandaanno."],
+["Kaima","ITophiyu Federaalete Dimokiraasete Rippubilike Bayriidi Seerirano ikko Sidaamu Qoqqowi Bayriidi Seerira mootimmate loosu amuraati dagate faajje ikkino garinni loosama noositanna ayno mootimmate biili yawosi xeisiro xa’mamaancho ikkannota worronniha ikkinohura; gashshootu uurrinshubba mannu qoossonna horo aana iillishshanno hi’ra e’a seerunni masagantannotanna seeru worooni ikkase buuxa hasiissinohura."],
+["Xaphooma Woro","Gashshootu uurrinshubba gumulo uytannonna biddiisu fulanno wodhi-worubbanna amanyooti hattono gashshootaame gumuloranna biddissubbara koffi yaanno manchi gumulonna biddissubba seeru garinni ikansa yoote mine buuxisiisi’ranno amuraate worate lallawaati."],
+["1. Harancho Umo","Kuni lallawi “Sidaamu Dagoomu Qoqqowi Mootimma Gashshootu Amanynyoote Worate Fulino Lallawa Kiiro 43/2016 M.D” yaamame woshshamara dandaanno."]
+]}}
+);
+
 cards(regional,'regional','r');cards(federal,'federal','f');
 function openReader(key){const d=verified[key]||partial[key];const label=key.split(':')[1];document.getElementById('reader').style.display='block';document.body.style.overflow='hidden';if(d){document.getElementById('paper').innerHTML='<h1>'+d.title+'</h1><div class="source">'+d.source+'</div>'+(partial[key]?'<div class="unavailable"><b>◐ ይህ ሰነድ እስካሁን የተገኘው ክፍል ብቻ ነው። የማይገኘው ጽሑፍ አልተፈጠረም።</b></div>':'')+d.parts.map(p=>'<section class="article"><h2>'+p[0]+'</h2><p>'+p[1]+'</p></section>').join('')}else{document.getElementById('paper').innerHTML='<h1>'+label+'</h1><div class="unavailable"><b>የሰነዱ ሙሉ ጽሑፍ በዚህ ግንባታ ውስጥ ገና አልተጫነም።</b><br>የውጭ PDF/Scribd ገጽ አይጫንም። የተረጋገጠ ሙሉ የሕግ ሰነድ ከተገኘ በአፑ ውስጥ እንደ ጽሑፍ ብቻ ይጨመራል።</div>'}}
 function closeReader(){document.getElementById('reader').style.display='none';document.body.style.overflow=''}
